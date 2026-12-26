@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arthmanthan Insights Private Limited</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --surface: #111b30;
+      --card: #15223b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.16);
+      --accent: #38bdf8;
+      --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(7, 13, 26, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 74px; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand img {
+      height: 44px; width: auto; border-radius: 8px;
+      object-fit: contain; background: #fff; padding: 3px;
+    }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .btn {
+      background: linear-gradient(135deg, #facc15, #ca8a04);
+      color: #070d1a; border: none; padding: 11px 18px;
+      border-radius: 8px; font-weight: 700; cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(234,179,8,0.28); }
+    .hero {
+      position: relative;
+      padding: 84px 0 68px;
+      background:
+        radial-gradient(circle at 82% 24%, rgba(234,179,8,0.20), transparent 42%),
+        radial-gradient(circle at 12% 78%, rgba(56,189,248,0.14), transparent 38%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center;
+    }
+    .hero-art {
+      display: flex; justify-content: center; align-items: center;
+      background: linear-gradient(145deg, rgba(234,179,8,0.08), rgba(56,189,248,0.06));
+      border: 1px solid var(--border); border-radius: 20px; padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: var(--gold-soft); color: var(--gold);
+      border: 1px solid rgba(234,179,8,0.35);
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2.1rem, 4.6vw, 3.35rem); line-height: 1.14; margin-bottom: 18px; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 720px; margin-bottom: 24px; }
+    .countdown { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+    .cd-box {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 12px 16px; border-radius: 12px; min-width: 92px; text-align: center;
+    }
+    .cd-box strong { display: block; font-size: 1.55rem; color: var(--gold); }
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.9rem; margin-bottom: 10px; color: var(--gold); }
+    .sec-sub { color: var(--muted); margin-bottom: 28px; max-width: 760px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 22px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+    }
+    .pillar {
+      display: flex; flex-direction: column; gap: 12px;
+      border-top: 3px solid var(--gold);
+    }
+    .pillar.modern { border-top-color: var(--accent); }
+    .icon-box {
+      width: 50px; height: 50px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(234,179,8,0.12); color: var(--gold);
+    }
+    .pillar.modern .icon-box { background: rgba(56,189,248,0.12); color: var(--accent); }
+    .shlok-card {
+      background: linear-gradient(160deg, #162238, #0e1729);
+      border: 1px solid rgba(234,179,8,0.28);
+      border-left: 4px solid var(--gold);
+      border-radius: 14px; padding: 22px;
+    }
+    .shlok-sanskrit {
+      font-size: 1.18rem; color: #fde68a; font-weight: 700; margin-bottom: 10px;
+    }
+    .shlok-meaning { color: var(--muted); font-size: 0.96rem; }
+    .founder { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+    .founder img {
+      width: 98px; height: 98px; border-radius: 14px; object-fit: cover;
+      border: 2px solid var(--gold); flex-shrink: 0;
+    }
+    form { display: grid; gap: 14px; max-width: 560px; }
+    input, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: inherit;
+    }
+    footer { padding: 30px 0; color: var(--muted); font-size: 0.92rem; }
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero { padding: 56px 0 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <img src="logo.png" alt="Arthmanthan Insights Logo" />
+        <span data-i18n="brand">Arthmanthan Insights Pvt. Ltd.</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#fusion" data-i18n="navFusion">Vision</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#shlokas" data-i18n="navShlok">Arthashastra</a>
+        <a href="#founders" data-i18n="navFounders">Founders</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+        <button class="btn" id="langBtn" type="button">हिन्दी</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="badge" data-i18n="badge">Grand Launch: January 14, 2027</div>
+          <h1 data-i18n="heroTitle">Ancient Arthashastra Power. Modern Financial Clarity.</h1>
+          <p class="lead" data-i18n="heroLead">
+            Financial awareness, retirement cash-flow education, structured data finding, and disciplined wealth planning rooted in Kautilya's timeless strategy — built for modern Indian households and enterprises.
+          </p>
+          <div class="countdown" aria-label="Launch Countdown">
+            <div class="cd-box"><strong id="cdDays">00</strong><span data-i18n="days">Days</span></div>
+            <div class="cd-box"><strong id="cdHours">00</strong><span data-i18n="hours">Hours</span></div>
+            <div class="cd-box"><strong id="cdMins">00</strong><span data-i18n="mins">Minutes</span></div>
+          </div>
+          <a href="#contact"><button class="btn" type="button" data-i18n="cta">Request Consultation</button></a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 280 280" width="250" height="250" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="140" cy="140" r="120" stroke="rgba(234,179,8,0.35)" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <circle cx="140" cy="140" r="88" stroke="rgba(56,189,248,0.45)" stroke-width="1.5"/>
+            <polygon points="140,36 226,188 54,188" stroke="#eab308" stroke-width="2" fill="rgba(234,179,8,0.06)"/>
+            <polygon points="140,244 54,92 226,92" stroke="#38bdf8" stroke-width="1.5" fill="rgba(56,189,248,0.05)"/>
+            <path d="M88 176 L118 148 L146 158 L192 104" stroke="#facc15" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="192" cy="104" r="6" fill="#38bdf8"/>
+            <circle cx="140" cy="140" r="16" fill="#070d1a" stroke="#eab308" stroke-width="2.5"/>
+            <circle cx="140" cy="140" r="5" fill="#eab308"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="fusion">
+      <div class="wrap">
+        <h2 data-i18n="fusionTitle">Where Ancient Strategy Meets Modern Finance</h2>
+        <p class="sec-sub" data-i18n="fusionSub">
+          Combining enduring principles of capital discipline with today's data verification and goal-based asset allocation.
+        </p>
+        <div class="grid-2">
+          <div class="card pillar">
+            <div class="icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="p1Title">Ancient Power: Kautilya's Discipline</h3>
+            <p data-i18n="p1Text">
+              Protecting the treasury (Kosh), managing downside risk before chasing return, and building generational resilience through structured governance.
+            </p>
+          </div>
+          <div class="card pillar modern">
+            <div class="icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-4 4"/>
+              </svg>
+            </div>
+            <h3 data-i18n="p2Title">Modern Precision: Data & Systems</h3>
+            <p data-i18n="p2Text">
+              Transparent research, retirement cash-flow modeling, feasibility data finding, and AMFI-registered mutual fund guidance (ARN 334319).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <h2 data-i18n="servicesTitle">Core Services</h2>
+        <div class="grid">
+          <div class="card">
+            <h3 data-i18n="s1Title">Financial Planning & Distribution</h3>
+            <p data-i18n="s1Text">Goal-linked asset allocation and AMFI-registered mutual fund guidance (ARN 334319).</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="s2Title">Data Finding & Insights</h3>
+            <p data-i18n="s2Text">Structured market verification, project feasibility checks, and decision-ready research notes.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="s3Title">Retirement Cash-Flow Education</h3>
+            <p data-i18n="s3Text">Practical workshops and frameworks for sustainable post-career income and risk control.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shlokas">
+      <div class="wrap">
+        <h2 data-i18n="shlokTitle">Kautilya Arthashastra Shlokas</h2>
+        <p class="sec-sub" data-i18n="shlokSub">Timeless sutras that guide our philosophy on wealth, governance, and sustainable growth.</p>
+        <div class="grid">
+          <div class="shlok-card">
+            <p class="shlok-sanskrit">“कोशमूलो हि दण्डः।”</p>
+            <p class="shlok-meaning" data-i18n="shlok1">
+              A strong treasury and disciplined capital base sustain every lasting institution.
+            </p>
+          </div>
+          <div class="shlok-card">
+            <p class="shlok-sanskrit">“अर्थमूलौ धर्मकामौ।”</p>
+            <p class="shlok-meaning" data-i18n="shlok2">
+              Well-earned wealth (Artha) forms the stable foundation for fulfilling duty and life aspirations.
+            </p>
+          </div>
+          <div class="shlok-card">
+            <p class="shlok-sanskrit">“सुखस्य मूलं धर्मः, धर्मस्य मूलमर्थः।”</p>
+            <p class="shlok-meaning" data-i18n="shlok3">
+              Peace and well-being rest on righteous conduct, and righteous conduct is sustained by sound financial strength.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="founders">
+      <div class="wrap">
+        <h2 data-i18n="foundersTitle">Leadership</h2>
+        <div class="grid-2">
+          <div class="card founder">
+            <img src="mukesh-sharma.jpg" alt="Mukesh Kumar Sharma" />
+            <div>
+              <h3>Mukesh Kumar Sharma</h3>
+              <p data-i18n="mBio">Founder & Chief Consultant · 21+ years banking experience · AMFI Registered Mutual Fund Distributor (ARN 334319).</p>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Abhishek Kumar Sharma</h3>
+            <p data-i18n="aBio">Co-Founder · 20 years of financial planning, advisory, and strategic client guidance experience.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <h2 data-i18n="contactTitle">Contact & Inquiry</h2>
+        <p style="margin-bottom:16px; color:var(--muted);">
+          Jhotwara, Jaipur, Rajasthan · Phone: <a href="tel:+918875545111" style="color:var(--gold); font-weight:600;">+91 88755 45111</a>
+        </p>
+        <form id="inquiryForm">
+          <input type="text" required placeholder="Your Name / आपका नाम" />
+          <input type="tel" required placeholder="Phone / फ़ोन नंबर" />
+          <textarea rows="4" required placeholder="How can we help? / आपकी आवश्यकता"></textarea>
+          <button class="btn" type="submit" data-i18n="sendBtn">Send Inquiry</button>
+          <p id="formStatus" style="color:var(--accent);"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © 2026–2027 Arthmanthan Insights Private Limited · Signature: M Kumar | Crunchy Creators
+    </div>
+  </footer>
+
+  <script>
+    const copy = {
+      hi: {
+        brand: "अर्थमंथन इनसाइट्स प्राइवेट लिमिटेड",
+        navFusion: "दृष्टिकोण", navServices: "सेवाएँ", navShlok: "अर्थशास्त्र", navFounders: "संस्थापक", navContact: "संपर्क",
+        badge: "भव्य शुभारंभ: 14 जनवरी 2027",
+        heroTitle: "प्राचीन अर्थशास्त्र की शक्ति। आधुनिक वित्तीय स्पष्टता।",
+        heroLead: "वित्तीय जागरूकता, रिटायरमेंट कैश-फ़्लो शिक्षा, डेटा फाइंडिंग और अनुशासित योजना — कौटिल्य की कालजयी रणनीति और आधुनिक प्रणाली का संगम।",
+        days: "दिन", hours: "घंटे", mins: "मिनट", cta: "परामर्श के लिए संपर्क करें",
+        fusionTitle: "जहाँ प्राचीन रणनीति और आधुनिक वित्त मिलते हैं",
+        fusionSub: "पूँजी अनुशासन के कालातीत सिद्धांतों और आधुनिक डेटा सत्यापन का सशक्त मेल।",
+        p1Title: "प्राचीन शक्ति: कौटिल्य का अनुशासन",
+        p1Text: "कोष की रक्षा, रिटर्न से पहले जोखिम प्रबंधन और सुव्यवस्थित शासन के माध्यम से पीढ़ीगत वित्तीय सुरक्षा।",
+        p2Title: "आधुनिक सटीकता: डेटा और प्रणाली",
+        p2Text: "पारदर्शी शोध, रिटायरमेंट कैश-फ़्लो मॉडलिंग, फ़ीज़िबिलिटी डेटा फाइंडिंग और AMFI पंजीकृत म्यूचुअल फंड मार्गदर्शन (ARN 334319)।",
+        servicesTitle: "मुख्य सेवाएँ",
+        s1Title: "वित्तीय नियोजन व वितरण", s1Text: "लक्ष्य-आधारित एसेट एलोकेशन और AMFI पंजीकृत म्यूचुअल फंड मार्गदर्शन (ARN 334319)।",
+        s2Title: "डेटा फाइंडिंग व इनसाइट्स", s2Text: "बाज़ार सत्यापन, प्रोजेक्ट फ़ीज़िबिलिटी जाँच और निर्णय-योग्य शोध नोट्स।",
+        s3Title: "रिटायरमेंट कैश-फ़्लो शिक्षा", s3Text: "सेवानिवृत्ति के बाद टिकाऊ आय और जोखिम नियंत्रण के व्यावहारिक सत्र।",
+        shlokTitle: "कौटिल्य अर्थशास्त्र के श्लोक",
+        shlokSub: "वे कालजयी सूत्र जो धन, शासन और टिकाऊ विकास की हमारी दिशा तय करते हैं।",
+        shlok1: "सुदृढ़ कोष और अनुशासित पूँजी ही हर स्थायी संस्था और परिवार का आधार है।",
+        shlok2: "सुदृढ़ अर्थ (धन) ही कर्तव्य और जीवन की आकांक्षाओं को पूर्ण करने का आधार है।",
+        shlok3: "सुख का मूल धर्म है, और धर्म का मूल सुव्यवस्थित अर्थ है।",
+        foundersTitle: "नेतृत्व",
+        mBio: "संस्थापक एवं मुख्य सलाहकार · 21+ वर्ष बैंकिंग अनुभव · AMFI पंजीकृत म्यूचुअल फंड वितरक (ARN 334319)।",
+        aBio: "सह-संस्थापक · 20 वर्षों का वित्तीय नियोजन एवं परामर्श अनुभव।",
+        contactTitle: "संपर्क व पूछताछ", sendBtn: "संदेश भेजें"
+      }
+    };
+    const originals = {};
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      originals[el.dataset.i18n] = el.textContent;
+    });
+    let isHi = false;
+    document.getElementById("langBtn").addEventListener("click", () => {
+      isHi = !isHi;
+      document.getElementById("langBtn").textContent = isHi ? "English" : "हिन्दी";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        el.textContent = isHi ? (copy.hi[k] || originals[k]) : originals[k];
+      });
+    });
+
+    const target = new Date("2027-01-14T00:00:00+05:30").getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+    }
+    tick();
+    setInterval(tick, 60000);
+
+    document.getElementById("inquiryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("formStatus").textContent = isHi
+        ? "धन्यवाद! कृपया त्वरित पुष्टि के लिए +91 88755 45111 पर कॉल या WhatsApp करें।"
+        : "Thank you! Please call or WhatsApp +91 88755 45111 for immediate confirmation.";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
